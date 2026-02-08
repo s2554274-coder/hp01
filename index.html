@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Board Project</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <svg height="32" width="32" viewBox="0 0 24 24" fill="#e60023">
+                <path
+                    d="M0 12c0 5.123 3.211 9.497 7.73 11.218-.11-.937-.227-2.482.025-3.566.217-.932 1.401-5.938 1.401-5.938s-.357-.715-.357-1.774c0-1.66.962-2.9 2.161-2.9 1.02 0 1.512.765 1.512 1.682 0 1.025-.653 2.557-.99 3.978-.281 1.189.597 2.159 1.769 2.159 2.123 0 3.756-2.239 3.756-5.471 0-2.861-2.056-4.86-4.991-4.86-3.637 0-5.77 2.724-5.77 5.531 0 1.093.422 2.264.951 2.906.105.127.12.238.089.365-.098.406-.316 1.286-.359 1.466-.057.241-.192.292-.442.176-1.649-.768-2.677-3.179-2.677-5.128 0-4.176 3.036-8.007 8.757-8.007 4.599 0 8.169 3.278 8.169 7.662 0 4.572-2.882 8.252-6.884 8.252-1.343 0-2.606-.697-3.038-1.517 0 0-.665 2.531-.826 3.149-.299 1.146-1.111 2.585-1.658 3.447 1.24.368 2.553.567 3.911.567 6.628 0 12-5.373 12-12S18.628 0 12 0 0 5.373 0 12z" />
+            </svg>
+            Board
+        </a>
+
+        <!-- Search Bar -->
+        <div style="flex:1; max-width: 600px; margin: 0 20px; display: none; @media(min-width: 600px){display:block;}">
+            <input type="text" placeholder="검색"
+                style="width: 100%; padding: 12px 20px; border-radius: 24px; border: none; background: #efefef; font-size: 16px;">
+        </div>
+
+        <div class="nav-actions" id="auth-actions">
+            <!-- Dynamic Buttons injected by JS -->
+            <button class="btn btn-primary" onclick="showLoginModal()">로그인</button>
+            <button class="btn btn-secondary" onclick="showSignupModal()">회원가입</button>
+        </div>
+    </header>
+
+    <!-- Main Board -->
+    <main class="board-container" id="board-container">
+        <!-- Posts will be injected here by JS -->
+    </main>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <h2>로그인</h2>
+            <form id="login-form">
+                <div class="input-group">
+                    <label>이메일</label>
+                    <input type="email" id="login-email" required placeholder="demo@example.com">
+                </div>
+                <div class="input-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">로그인</button>
+            </form>
+            <p style="margin-top: 16px; font-size: 14px;">계정이 없으신가요? <a href="#"
+                    onclick="switchModal('signup')">회원가입</a></p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signup-modal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <h2>회원가입</h2>
+            <form id="signup-form">
+                <div class="input-group">
+                    <label>이메일</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="input-group">
+                    <label>비밀번호 (6자 이상)</label>
+                    <input type="password" id="signup-password" required minlength="6">
+                </div>
+                <div class="input-group">
+                    <label>닉네임</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">가입하기</button>
+            </form>
+            <p style="margin-top: 16px; font-size: 14px;">이미 계정이 있으신가요? <a href="#"
+                    onclick="switchModal('login')">로그인</a></p>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal-overlay" id="create-post-modal">
+        <div class="modal" style="max-width: 500px;">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <h2>게시물 작성</h2>
+            <form id="create-post-form" style="text-align: left;">
+                <!-- 작성자 정보 (자동 표시) -->
+                <div style="margin-bottom: 16px; padding: 10px; background: #f5f5f5; border-radius: 8px;">
+                    <span style="color: #e60023;">👤</span> <strong id="post-author-name">닉네임</strong>
+                    <span style="color: #888; font-size: 12px; margin-left: 8px;" id="post-date"></span>
+                </div>
+
+                <div class="input-group">
+                    <label>제목</label>
+                    <input type="text" id="post-title" required placeholder="제목을 입력하세요.">
+                </div>
+                <div class="input-group">
+                    <label>내용</label>
+                    <textarea id="post-desc"
+                        style="width:100%; height: 120px; padding: 12px; border: 2px solid #ddd; border-radius: 16px; resize: none;"
+                        placeholder="내용을 입력하세요."></textarea>
+                </div>
+
+                <!-- 첨부파일 (선택사항) -->
+                <div class="input-group">
+                    <label>첨부파일 (선택)</label>
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <input type="file" id="post-file" accept="image/*" style="flex:1;">
+                        <span id="file-name" style="color:#888; font-size: 12px;"></span>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModals()">취소</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1;">게시</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Post Detail Modal -->
+    <div class="modal-overlay" id="post-detail-modal">
+        <div class="modal post-detail-card">
+            <!-- 상단 그라데이션 헤더 (작성자 + 버튼들) -->
+            <div class="post-header-gradient">
+                <div class="header-left">
+                    <span class="author-name" id="detail-author">작성자</span>
+                    <span class="post-date" id="detail-date">(2026.02.07)</span>
+                </div>
+                <div class="header-right">
+                    <button id="delete-post-btn" class="header-btn delete-btn" style="display:none;">삭제</button>
+                    <button class="header-btn close-btn-style" onclick="closeModals()">닫기</button>
+                </div>
+            </div>
+
+            <!-- 카드 콘텐츠 -->
+            <div class="post-detail-content">
+                <!-- 제목 -->
+                <h2 class="post-detail-title" id="detail-title">제목</h2>
+
+                <!-- 본문 -->
+                <div class="post-detail-body" id="detail-desc">내용</div>
+
+                <!-- 댓글 수 -->
+                <div class="post-stats">
+                    <span class="stat-item">💬 댓글 <span id="detail-comment-count">0</span>개</span>
+                </div>
+
+                <!-- 댓글 섹션 -->
+                <div class="comments-section">
+                    <h4>댓글</h4>
+                    <div id="comments-list"></div>
+
+                    <form id="comment-form" class="comment-form-small">
+                        <input type="text" id="comment-input" placeholder="댓글 입력...">
+                        <button type="submit" class="header-btn submit-btn">게시</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin User Management Modal -->
+    <div class="modal-overlay" id="admin-user-modal">
+        <div class="modal" style="max-width: 600px;">
+            <button class="close-btn" onclick="closeModals()">&times;</button>
+            <h2>회원 관리</h2>
+            <div style="text-align: left; margin-bottom: 10px;">
+                <p>전체 회원 목록</p>
+            </div>
+            <div id="user-list-container"
+                style="max-height: 400px; overflow-y: auto; text-align: left; border: 1px solid #eee; padding: 10px; border-radius: 8px;">
+                <!-- Users injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="fab-create-post" class="fab-btn" onclick="showCreatePostModal()">
+        <svg height="24" width="24" viewBox="0 0 24 24" fill="white">
+            <path
+                d="M22 10h-8V2a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8H2a2 2 0 0 0-2 2 2 2 0 0 0 2 2h8v8a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-8h8a2 2 0 0 0 2-2 2 2 0 0 0-2-2z" />
+        </svg>
+    </button>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, onSnapshot, where } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+        if (!window.firebaseConfig || window.firebaseConfig.apiKey === "YOUR_API_KEY") {
+            console.error("Firebase config missing!");
+            alert("firebase-config.js 파일을 열어 설정을 완료해주세요.");
+        } else {
+            const app = initializeApp(window.firebaseConfig);
+            const auth = getAuth(app);
+            const db = getFirestore(app);
+            const storage = getStorage(app);
+
+            window.db = db;
+            window.auth = auth;
+            window.storage = storage;
+            window.firebaseFuncs = {
+                collection, addDoc, getDocs, query, orderBy, deleteDoc, doc, onSnapshot, where,
+                signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, updateProfile, onAuthStateChanged,
+                ref, uploadBytes, getDownloadURL, getAuth
+            };
+
+            // Signal that Firebase is ready
+            window.firebaseReady = true;
+            if (window.initApp) window.initApp();
+        }
+    </script>
+
+    <!-- Main App Logic -->
+    <script src="app.js" defer></script>
+
+    <!-- UI Helpers -->
+    <script>
+        function showLoginModal() { document.getElementById('login-modal').classList.add('open'); }
+        function showSignupModal() { document.getElementById('signup-modal').classList.add('open'); }
+        function showCreatePostModal() {
+            // Logic overridden in app.js
+            if (window.showCreatePostModal) window.showCreatePostModal();
+            else document.getElementById('create-post-modal').classList.add('open');
+        }
+        function closeModals() {
+            document.querySelectorAll('.modal-overlay').forEach(el => el.classList.remove('open'));
+        }
+        function switchModal(to) {
+            closeModals();
+            if (to === 'login') showLoginModal();
+            if (to === 'signup') showSignupModal();
+        }
+        function showAdminUserModal() {
+            if (window.showAdminUserModal) window.showAdminUserModal();
+        }
+    </script>
+</body>
+
+</html>
